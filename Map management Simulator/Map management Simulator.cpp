@@ -1,10 +1,19 @@
 #include <iostream>
+#include "Client.h"
+#include "Manager.h"
+#include "Admin.h"
 using namespace std;
+
 
 int main()
 {
-	int choice = 0;
+	//User Objects
+	Client client1("Client1", 1, 10.0);
+	Manager manager1("Manager1", 2);
+	Admin admin1("Admin1", 3);
 
+	//Start of the program
+	int choice = 0;
 cout << "Map Management Simulator" << endl;
 cout << "1. Sign in as Client" << endl;
 cout << "2. Sign in as Manager" << endl;
