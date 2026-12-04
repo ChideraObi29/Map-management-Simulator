@@ -2,6 +2,8 @@
 #pragma once
 using namespace std;
 
+class Tree;
+
 class Users {
 private:
 	string name;
@@ -9,7 +11,7 @@ private:
 	static int totalUsers;
 public:
 	Users(string name, int userID);
-	virtual void searchUser();
+	virtual void searchUsers(Tree& tree);
 	virtual ~Users();
 
 	string getName();

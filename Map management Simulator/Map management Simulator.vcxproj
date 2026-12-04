@@ -127,12 +127,14 @@
     <ClCompile Include="Client.cpp" />
     <ClCompile Include="Manager.cpp" />
     <ClCompile Include="Map management Simulator.cpp" />
+    <ClCompile Include="Tree.cpp" />
     <ClCompile Include="Users.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Admin.h" />
     <ClInclude Include="Client.h" />
     <ClInclude Include="Manager.h" />
+    <ClInclude Include="Tree.h" />
     <ClInclude Include="Users.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

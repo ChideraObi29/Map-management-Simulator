@@ -8,7 +8,7 @@ this->userID = userID;
 totalUsers++;
 }
 
-void Users::searchUser() {
+void Users::searchUsers(Tree& tree) {
 	cout << "Searching for users..." << endl;
 }
 
