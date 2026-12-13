@@ -3,6 +3,13 @@
 #include <string>
 using namespace std;
 
+enum class GameTitle
+{
+    Minecraft,
+    Roblox
+};
+
+
 class Maps
 {
 private:

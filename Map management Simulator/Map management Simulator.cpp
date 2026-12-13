@@ -3,6 +3,8 @@
 #include "Manager.h"
 #include "Admin.h"
 #include "Tree.h"
+#include "Maps.h"
+#include "LinkedList.h"
 using namespace std;
 
 void clientMenu()
@@ -33,6 +35,44 @@ int main()
 	userTree.insert(&client1);
 	userTree.insert(&manager1);
 	userTree.insert(&admin1);
+
+	//Map Objects
+	Maps map1(101, "Bedwars Map", "Minecraft", 7.68, "Available", "Peter");
+	Maps map2(102, "Parkour Challenge", "Roblox", 12.21, "Available", "Joe");
+
+	LinkedList mapList;
+
+	mapList.Insert(new Link(&map1));
+	mapList.Insert(new Link(&map2));
+
+	mapList.Display();
+	// Search by Map ID
+	Maps* result = mapList.Find(101);
+
+	if (result != nullptr)
+	{
+		cout << "\nMap found by ID: " << result->getMapName() << endl;
+	}
+	else
+	{
+		cout << "\nMap not found." << endl;
+	}
+
+	// Search by Map Name
+	result = mapList.Find("Parkour Challenge");
+
+	if (result != nullptr)
+	{
+		cout << "Map found by name: " << result->getMapName() << endl;
+	}
+
+	// Search by Game Title
+	result = mapList.Find(GameTitle::Minecraft);
+
+	if (result != nullptr)
+	{
+		cout << "Map found by game: " << result->getMapName() << endl;
+	}
 
 	//admin1.searchUsers(userTree);
 	//manager1.searchUsers(userTree);
