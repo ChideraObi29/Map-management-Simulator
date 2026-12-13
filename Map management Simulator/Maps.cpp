@@ -41,3 +41,8 @@ string Maps::getOwner()
 {
     return owner;
 }
+
+bool Maps::operator==(const Maps& other)
+{
+    return mapName == other.mapName;
+}

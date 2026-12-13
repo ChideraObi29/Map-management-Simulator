@@ -29,4 +29,5 @@ public:
     double getPrice();
     string getStatus();
 	string getOwner();
+    bool operator==(const Maps& other);
 };

@@ -74,6 +74,16 @@ int main()
 		cout << "Map found by game: " << result->getMapName() << endl;
 	}
 
+
+	if (map1 == map2)
+	{
+		cout << "Both maps have the same name." << endl;
+	}
+	else
+	{
+		cout << "The maps have different names." << endl;
+	}
+
 	//admin1.searchUsers(userTree);
 	//manager1.searchUsers(userTree);
 
