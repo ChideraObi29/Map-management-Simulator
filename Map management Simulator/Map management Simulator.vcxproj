@@ -70,6 +70,9 @@
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LibraryPath>C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.30.30705\lib\x64;$(LibraryPath)</LibraryPath>
+  </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
@@ -126,6 +129,7 @@
     <ClCompile Include="Admin.cpp" />
     <ClCompile Include="Client.cpp" />
     <ClCompile Include="Link.cpp" />
+    <ClCompile Include="LinkedList.cpp" />
     <ClCompile Include="Manager.cpp" />
     <ClCompile Include="Map management Simulator.cpp" />
     <ClCompile Include="Maps.cpp" />
@@ -136,6 +140,7 @@
     <ClInclude Include="Admin.h" />
     <ClInclude Include="Client.h" />
     <ClInclude Include="Link.h" />
+    <ClInclude Include="LinkedList.h" />
     <ClInclude Include="Manager.h" />
     <ClInclude Include="Maps.h" />
     <ClInclude Include="Tree.h" />
