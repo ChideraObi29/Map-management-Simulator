@@ -125,6 +125,7 @@
   <ItemGroup>
     <ClCompile Include="Admin.cpp" />
     <ClCompile Include="Client.cpp" />
+    <ClCompile Include="Link.cpp" />
     <ClCompile Include="Manager.cpp" />
     <ClCompile Include="Map management Simulator.cpp" />
     <ClCompile Include="Maps.cpp" />
@@ -134,6 +135,7 @@
   <ItemGroup>
     <ClInclude Include="Admin.h" />
     <ClInclude Include="Client.h" />
+    <ClInclude Include="Link.h" />
     <ClInclude Include="Manager.h" />
     <ClInclude Include="Maps.h" />
     <ClInclude Include="Tree.h" />
