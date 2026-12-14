@@ -17,4 +17,7 @@ public:
 	string getName();
 	int getUserID();
 	static int getTotalUsers();
+
+	//For displaying the user ID of a client to the admin and manager
+	friend void displayClientID(const Users& user);
 };

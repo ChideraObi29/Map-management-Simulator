@@ -1,5 +1,6 @@
 #include "Users.h"
 #include <iostream>
+#include "Client.h"
 
 int Users::totalUsers = 0;
 Users::Users(string name, int userID) {
@@ -27,4 +28,18 @@ int Users::getTotalUsers() {
 Users::~Users()
 {
 	cout << "User object destroyed!" << endl;
+}
+
+void displayClientID(const Users& user)
+{
+    const Client* client = dynamic_cast<const Client*>(&user);
+
+    if (client != nullptr)
+    {
+        cout << "Client ID: " << user.userID << endl;
+    }
+    else
+    {
+        cout << "This user is not a Client." << endl;
+    }
 }
