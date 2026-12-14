@@ -23,6 +23,7 @@ private:
 
     void insertNode(Node*& current, Users* user);
     Node* searchNode(Node* current, int userID);
+    void displayClientIDs(Node* current);
 
 public:
 
@@ -35,4 +36,5 @@ public:
     ~Tree();
 
     void destroyTree(Node* current);
+    void displayAllClientIDs();
 };

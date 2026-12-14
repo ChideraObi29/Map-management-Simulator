@@ -1,4 +1,7 @@
 #include "Tree.h"
+#include "Client.h"
+#include <iostream>
+using namespace std;
 
 Tree::Tree()
 {
@@ -34,28 +37,25 @@ void Tree::insertNode(Node*& current, Users* user)
 
 Tree::Node* Tree::searchNode(Tree::Node* current, int userID)
 {
-    // User does not exist
+    //If users does not exist
     if (current == nullptr)
     {
         return nullptr;
     }
 
-    // User found
+    //If users are found
     if (current->user->getUserID() == userID)
     {
         return current;
     }
 
-    // Search left
     if (userID < current->user->getUserID())
     {
         return searchNode(current->left, userID);
     }
 
-    // Search right
     return searchNode(current->right, userID);
 }
-
 
 Users* Tree::search(int userID)
 {
@@ -85,4 +85,26 @@ void Tree::destroyTree(Node* current)
     destroyTree(current->right);
 
     delete current;
+}
+
+void Tree::displayAllClientIDs()
+{
+    displayClientIDs(root);
+}
+
+void Tree::displayClientIDs(Node* current)
+{
+    if (current == nullptr)
+    {
+        return;
+    }
+
+    displayClientIDs(current->left);
+
+    if (dynamic_cast<Client*>(current->user) != nullptr)
+    {
+        displayClientID(*current->user);
+    }
+
+    displayClientIDs(current->right);
 }

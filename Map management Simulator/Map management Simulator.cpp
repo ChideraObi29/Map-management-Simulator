@@ -87,8 +87,8 @@ int main()
 	//admin1.searchUsers(userTree);
 	//manager1.searchUsers(userTree);
 
-	displayClientID(client1);
-	displayClientID(manager1);
+	cout << "\nAll Client IDs:\n";
+	userTree.displayAllClientIDs();
 
 
 
