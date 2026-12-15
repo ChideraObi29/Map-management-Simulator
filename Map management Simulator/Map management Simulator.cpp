@@ -9,7 +9,44 @@ using namespace std;
 
 void clientMenu()
 {
+	string clientChoice;
+	cout << "" << endl; //For spacing in the console
 	cout << "You have signed in as Client." << endl;
+	cout << "" << endl; //For spacing in the console
+
+	while (clientChoice != "5") {
+		cout << "Client Menu:" << endl;
+		cout << "1. View maps" << endl;
+		cout << "2. Search for maps" << endl;
+		cout << "3. Purchase map" << endl;
+		cout << "4. Upload map" << endl;
+		cout << "5. Logout" << endl;
+		cin >> clientChoice;
+
+		if (clientChoice == "1") {
+			cout << "Map function goes here" << endl;
+		}
+		else if (clientChoice == "2") {
+			cout << "Search for map function" << endl;
+		}
+		else if (clientChoice == "3") {
+			cout << "Purchase map" << endl;
+		}
+		else if (clientChoice == "4") {
+			cout << "upload map" << endl;
+		}
+		else if (clientChoice == "5") {
+			cout << "" << endl; //For spacing in the console
+			cout << "Logging out..." << endl;
+			cout << "" << endl; //For spacing in the console
+			break;
+		}
+		else {
+			//For spacing in the console
+			cout << "Invalid choice. Please try again." << endl;
+			//For spacing in the console
+		}
+	}
 }
 //Creating the manager Menu 
 void managerMenu(Manager& manager, Tree& userTree)
