@@ -19,7 +19,7 @@ void managerMenu(Manager& manager, Tree& userTree)
 	cout << "You have signed in as Manager." << endl;
 	cout << "" << endl; //For spacing in the console
 
-	while (managerChoice != "4") {
+	while (managerChoice != "3") {
 		cout << "Manager Menu:" << endl;
 		cout << "1. Search for a client" << endl;
 		cout << "2. Display client IDs" << endl;
@@ -40,20 +40,64 @@ void managerMenu(Manager& manager, Tree& userTree)
 		else if (managerChoice == "3") {
 			cout << "" << endl; //For spacing in the console
 			cout << "Logging out..." << endl;
+			//For spacing in the console
 			break;
 		}
 		else {
+			//For spacing in the console
 			cout << "Invalid choice. Please try again." << endl;
+			//For spacing in the console
 		}
 
 
 	}
 
 }
-
-void adminMenu()
+//Creating the admin Menu
+void adminMenu(Admin& admin, Tree& userTree)
 {
+	string adminChoice;
+	cout << "" << endl; //For spacing in the console
 	cout << "You have signed in as Admin." << endl;
+	cout << "" << endl; //For spacing in the console
+
+	while (adminChoice != "4") {
+		cout << "Admin Menu:" << endl;
+		cout << "1. Search for users" << endl;
+		cout << "2. Display clients IDs" << endl;
+		cout << "3. Display total registered users" << endl;
+		cout << "4. Log out" << endl;
+		cin >> adminChoice;
+
+		if (adminChoice == "1") {
+			cout << "" << endl; //For spacing in the console
+			admin.searchUsers(userTree);
+			cout << "" << endl; //For spacing in the console
+		}
+		else if (adminChoice == "2") {
+			cout << "" << endl; //For spacing in the console
+			cout << "\nAll Client IDs:\n";
+			userTree.displayAllClientIDs();
+			cout << "" << endl; //For spacing in the console
+		}
+		else if (adminChoice == "3") {
+			cout << "" << endl; //For spacing in the console
+			cout << "Total Registered Users: " << Users::getTotalUsers() << endl;
+			cout << "" << endl; //For spacing in the console
+		}
+		else if (adminChoice == "4") {
+			cout << "" << endl; //For spacing in the console
+			cout << "Logging out..." << endl;
+			//For spacing in the console
+			break;
+		}
+		else {
+			//For spacing in the console
+			cout << "Invalid choice. Please try again." << endl;
+			//For spacing in the console
+		}
+	}
+
 }
 
 int main()
@@ -118,8 +162,6 @@ int main()
 		cout << "The maps have different names." << endl;
 	}
 
-	//admin1.searchUsers(userTree);
-
 	//Start of the program
 	int choice = 0;
 	cout << "Map Management Simulator" << endl;
@@ -141,7 +183,7 @@ int main()
 	}
 	else if (choice == 3)
 	{
-		selectedMenu = adminMenu;
+		adminMenu(admin1, userTree);
 	}
 	else
 	{
