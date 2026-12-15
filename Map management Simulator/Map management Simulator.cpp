@@ -11,10 +11,44 @@ void clientMenu()
 {
 	cout << "You have signed in as Client." << endl;
 }
-
-void managerMenu()
+//Creating the manager Menu 
+void managerMenu(Manager& manager, Tree& userTree)
 {
+	string managerChoice;
+	cout << "" << endl; //For spacing in the console
 	cout << "You have signed in as Manager." << endl;
+	cout << "" << endl; //For spacing in the console
+
+	while (managerChoice != "4") {
+		cout << "Manager Menu:" << endl;
+		cout << "1. Search for a client" << endl;
+		cout << "2. Display client IDs" << endl;
+		cout << "3. Log out" << endl;
+		cin >> managerChoice;
+
+		if (managerChoice == "1") {
+			cout << "" << endl; //For spacing in the console
+			manager.searchUsers(userTree);
+			cout << "" << endl; //For spacing in the console
+		}
+		else if (managerChoice == "2") {
+			cout << "" << endl; //For spacing in the console
+			cout << "\nAll Client IDs:\n";
+			userTree.displayAllClientIDs();
+			cout << "" << endl; //For spacing in the console
+		}
+		else if (managerChoice == "3") {
+			cout << "" << endl; //For spacing in the console
+			cout << "Logging out..." << endl;
+			break;
+		}
+		else {
+			cout << "Invalid choice. Please try again." << endl;
+		}
+
+
+	}
+
 }
 
 void adminMenu()
@@ -85,12 +119,6 @@ int main()
 	}
 
 	//admin1.searchUsers(userTree);
-	//manager1.searchUsers(userTree);
-
-	cout << "\nAll Client IDs:\n";
-	userTree.displayAllClientIDs();
-
-
 
 	//Start of the program
 	int choice = 0;
@@ -109,7 +137,7 @@ int main()
 	}
 	else if (choice == 2)
 	{
-		selectedMenu = managerMenu;
+		managerMenu(manager1, userTree);
 	}
 	else if (choice == 3)
 	{
