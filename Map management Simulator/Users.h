@@ -1,6 +1,7 @@
 #include <iostream>
 #pragma once
 using namespace std;
+#include <string>
 
 class Tree;
 
@@ -14,8 +15,8 @@ public:
 	virtual void searchUsers(Tree& tree);
 	virtual ~Users();
 
-	string getName();
-	int getUserID();
+	string getName() const;
+	int getUserID() const;
 	static int getTotalUsers();
 
 	//For displaying the user ID of a client to the admin and manager

@@ -13,11 +13,11 @@ void Users::searchUsers(Tree& tree) {
 	cout << "Searching for users..." << endl;
 }
 
-string Users::getName() {
+string Users::getName() const{
 	return name;
 }
 
-int Users::getUserID(){
+int Users::getUserID() const{
 	return userID;
 }
 
