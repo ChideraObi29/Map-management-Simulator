@@ -5,9 +5,10 @@
 #include "Tree.h"
 #include "Maps.h"
 #include "LinkedList.h"
+#include <limits>
 using namespace std;
 
-void clientMenu()
+void clientMenu(LinkedList& mapList)
 {
 	string clientChoice;
 	cout << "" << endl; //For spacing in the console
@@ -24,10 +25,82 @@ void clientMenu()
 		cin >> clientChoice;
 
 		if (clientChoice == "1") {
-			cout << "Map function goes here" << endl;
+			mapList.Display();
 		}
 		else if (clientChoice == "2") {
-			cout << "Search for map function" << endl;
+
+			//Applying the search system for maps (By name, game title or ID)
+			string searchChoice;
+			cout << "" << endl; //For spacing in the console
+			cout << "1. Search by name" << endl;
+			cout << "2. Search by game title" << endl;
+			cout << "3. Search by map ID" << endl;
+			cin >> searchChoice;
+
+			if (searchChoice == "1") {
+				string mapName;
+
+				cout << "\nEnter map name: ";
+				cin.ignore(numeric_limits<streamsize>::max(), '\n');
+				getline(cin, mapName);
+
+				Maps* result = mapList.Find(mapName);
+
+				if (result != nullptr) {
+					cout << "\nMap found!" << endl;
+					cout << "Map name: " << result->getMapName() << endl;
+				}
+				else {
+					cout << "\nMap not found." << endl;
+				}
+			}
+			else if (searchChoice == "2") {
+				string gameChoice;
+
+				cout << "\nSelect game title:" << endl;
+				cout << "1. Minecraft" << endl;
+				cout << "2. Roblox" << endl;
+				cin >> gameChoice;
+
+				Maps* result = nullptr;
+
+				if (gameChoice == "1") {
+					result = mapList.Find(GameTitle::Minecraft);
+				}
+				else if (gameChoice == "2") {
+					result = mapList.Find(GameTitle::Roblox);
+				}
+				else {
+					cout << "Invalid game choice." << endl;
+				}
+
+				if (result != nullptr) {
+					cout << "\nMap found!" << endl;
+					cout << "Map name: " << result->getMapName() << endl;
+				}
+				else if (gameChoice == "1" || gameChoice == "2") {
+					cout << "\nNo maps found for that game." << endl;
+				}
+			}
+			else if (searchChoice == "3") {
+				int mapID;
+
+				cout << "\nEnter map ID: ";
+				cin >> mapID;
+
+				Maps* result = mapList.Find(mapID);
+
+				if (result != nullptr) {
+					cout << "\nMap found!" << endl;
+					cout << "Map name: " << result->getMapName() << endl;
+				}
+				else {
+					cout << "\nMap not found." << endl;
+				}
+			}
+			else {
+				cout << "Please select a valid search option (1-3)." << endl;
+			}
 		}
 		else if (clientChoice == "3") {
 			cout << "Purchase map" << endl;
@@ -160,36 +233,6 @@ int main()
 	mapList.Insert(new Link(&map1));
 	mapList.Insert(new Link(&map2));
 
-	mapList.Display();
-	// Search by Map ID
-	Maps* result = mapList.Find(101);
-
-	if (result != nullptr)
-	{
-		cout << "\nMap found by ID: " << result->getMapName() << endl;
-	}
-	else
-	{
-		cout << "\nMap not found." << endl;
-	}
-
-	// Search by Map Name
-	result = mapList.Find("Parkour Challenge");
-
-	if (result != nullptr)
-	{
-		cout << "Map found by name: " << result->getMapName() << endl;
-	}
-
-	// Search by Game Title
-	result = mapList.Find(GameTitle::Minecraft);
-
-	if (result != nullptr)
-	{
-		cout << "Map found by game: " << result->getMapName() << endl;
-	}
-
-
 	if (map1 == map2)
 	{
 		cout << "Both maps have the same name." << endl;
@@ -212,7 +255,7 @@ int main()
 
 	if (choice == 1)
 	{
-		selectedMenu = clientMenu;
+		clientMenu(mapList);
 	}
 	else if (choice == 2)
 	{
