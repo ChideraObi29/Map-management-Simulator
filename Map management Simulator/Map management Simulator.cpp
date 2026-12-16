@@ -122,18 +122,19 @@ void clientMenu(LinkedList& mapList)
 	}
 }
 //Creating the manager Menu 
-void managerMenu(Manager& manager, Tree& userTree)
+void managerMenu(Manager& manager, Tree& userTree, Maps& map1, Maps& map2)
 {
 	string managerChoice;
 	cout << "" << endl; //For spacing in the console
 	cout << "You have signed in as Manager." << endl;
 	cout << "" << endl; //For spacing in the console
 
-	while (managerChoice != "3") {
+	while (managerChoice != "4") {
 		cout << "Manager Menu:" << endl;
 		cout << "1. Search for a client" << endl;
 		cout << "2. Display client IDs" << endl;
-		cout << "3. Log out" << endl;
+		cout << "3. Check if two maps have the same name" << endl;
+		cout << "4. Log out" << endl;
 		cin >> managerChoice;
 
 		if (managerChoice == "1") {
@@ -148,6 +149,16 @@ void managerMenu(Manager& manager, Tree& userTree)
 			cout << "" << endl; //For spacing in the console
 		}
 		else if (managerChoice == "3") {
+
+			if (map1 == map2) {
+				cout << "\nBoth maps have the same name." << endl;
+			}
+			else {
+				cout << "\nThe maps have different names." << endl;
+			}
+
+		}
+		else if (managerChoice == "4") {
 			cout << "" << endl; //For spacing in the console
 			cout << "Logging out..." << endl;
 			//For spacing in the console
@@ -233,15 +244,6 @@ int main()
 	mapList.Insert(new Link(&map1));
 	mapList.Insert(new Link(&map2));
 
-	if (map1 == map2)
-	{
-		cout << "Both maps have the same name." << endl;
-	}
-	else
-	{
-		cout << "The maps have different names." << endl;
-	}
-
 	//Start of the program
 	int choice = 0;
 	cout << "Map Management Simulator" << endl;
@@ -259,7 +261,7 @@ int main()
 	}
 	else if (choice == 2)
 	{
-		managerMenu(manager1, userTree);
+		managerMenu(manager1, userTree, map1, map2);
 	}
 	else if (choice == 3)
 	{
