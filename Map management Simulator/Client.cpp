@@ -9,3 +9,13 @@ void Client::displayBalance()
 {
 	cout << "Your current balance is: " << balance << endl;
 }
+
+double Client::getBalance()
+{
+	return balance;
+}
+
+void Client::deductBalance(double amount)
+{
+	balance -= amount;
+}

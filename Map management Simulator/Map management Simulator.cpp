@@ -6,12 +6,58 @@
 #include "Maps.h"
 #include "LinkedList.h"
 #include <limits>
+#include "Exception.h"
 using namespace std;
 
 void viewBalance(Client& client)
 {
     client.displayBalance();
 }
+
+
+void buyMap(Client& client, LinkedList& mapList)
+{
+    int mapID;
+
+    cout << "\nEnter the ID of the map you want to purchase: ";
+    cin >> mapID;
+
+    try
+    {
+        // Search for the map
+        Maps* map = mapList.Find(mapID);
+
+        if (map == nullptr)
+        {
+            throw MapNotFoundException();
+        }
+
+        // Check whether the map is available
+        if (map->getStatus() != "Available")
+        {
+            throw MapUnavailableException();
+        }
+
+        // Check whether the client has enough money
+        if (client.getBalance() < map->getPrice())
+        {
+            throw InsufficientBalanceException();
+        }
+
+        // Complete the purchase
+        client.deductBalance(map->getPrice());
+        map->setStatus("Unavailable");
+
+        cout << "\nPurchase successful!" << endl;
+        cout << "Map purchased: " << map->getMapName() << endl;
+        cout << "Remaining balance: GBP " << client.getBalance() << endl;
+    }
+    catch (const Exception& e)
+    {
+        cout << "\n" << e.what() << endl;
+    }
+}
+
 
 void clientMenu(LinkedList& mapList, Client& client)
 
@@ -112,7 +158,7 @@ void clientMenu(LinkedList& mapList, Client& client)
             }
         }
         else if (clientChoice == "3") {
-            cout << "Purchase map" << endl;
+            buyMap(client, mapList);
         }
         else if (clientChoice == "4") {
 

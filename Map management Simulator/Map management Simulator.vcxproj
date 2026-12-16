@@ -128,6 +128,7 @@
   <ItemGroup>
     <ClCompile Include="Admin.cpp" />
     <ClCompile Include="Client.cpp" />
+    <ClCompile Include="Exception.cpp" />
     <ClCompile Include="Link.cpp" />
     <ClCompile Include="LinkedList.cpp" />
     <ClCompile Include="Manager.cpp" />
@@ -139,6 +140,7 @@
   <ItemGroup>
     <ClInclude Include="Admin.h" />
     <ClInclude Include="Client.h" />
+    <ClInclude Include="Exception.h" />
     <ClInclude Include="Link.h" />
     <ClInclude Include="LinkedList.h" />
     <ClInclude Include="Manager.h" />

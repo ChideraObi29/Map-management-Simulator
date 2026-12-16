@@ -1,4 +1,3 @@
-
 #include "Maps.h"
 
 Maps::Maps(int mapID, string mapName, string gameTitle,
@@ -45,4 +44,9 @@ string Maps::getOwner()
 bool Maps::operator==(const Maps& other)
 {
     return mapName == other.mapName;
+}
+
+void Maps::setStatus(string status)
+{
+    this->status = status;
 }

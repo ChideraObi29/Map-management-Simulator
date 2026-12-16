@@ -30,4 +30,5 @@ public:
     string getStatus();
 	string getOwner();
     bool operator==(const Maps& other);
+    void setStatus(string status);
 };
