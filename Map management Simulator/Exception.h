@@ -2,7 +2,7 @@
 #include <string>
 using namespace std;
 
-// Base Exception class
+//Base Exception class
 class Exception
 {
 protected:

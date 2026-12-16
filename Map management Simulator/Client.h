@@ -6,12 +6,12 @@ using namespace std;
 class Client : public Users
 {
 private:
-    double balance;
+    double balance; 
 
 public:
     Client(string name, int userID, double balance);
     void displayBalance();
 
     double getBalance();
-    void deductBalance(double amount);
+    void deductBalance(double amount); //After purchasing a map.
 };

@@ -33,6 +33,7 @@ void Manager::searchUsers(Tree& tree)
     }
     else
     {
-        cout << "This user is not a Client!" << endl;
+        cout << "This user is not a Client." << endl;
+        cout << "Please enter a valid Client ID." << endl;
     }
 }

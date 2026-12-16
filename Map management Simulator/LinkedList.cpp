@@ -30,7 +30,7 @@ void LinkedList::Display()
     }
 }
 
-//THis will search by Map ID
+//This will search by Map ID
 Maps* LinkedList::Find(int mapID)
 {
     Link* current = first;

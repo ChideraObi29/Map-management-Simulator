@@ -27,7 +27,7 @@ int Users::getTotalUsers() {
 
 Users::~Users()
 {
-	cout << "User object destroyed!" << endl;
+	cout << "User object destroyed!" << endl; //It would display this at the end of the program to confirm.
 }
 
 void displayClientID(const Users& user)
@@ -40,6 +40,6 @@ void displayClientID(const Users& user)
     }
     else
     {
-        cout << "This user is not a Client." << endl;
+        cout << "This user is not a Client." << endl; //So if I enter a digit that is not a client ID, then it would return this text.
     }
 }

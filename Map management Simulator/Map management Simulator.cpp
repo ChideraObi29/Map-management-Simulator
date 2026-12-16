@@ -24,7 +24,7 @@ void buyMap(Client& client, LinkedList& mapList)
 
     try
     {
-        // Search for the map
+        //Search for the map
         Maps* map = mapList.Find(mapID);
 
         if (map == nullptr)
@@ -32,7 +32,7 @@ void buyMap(Client& client, LinkedList& mapList)
             throw MapNotFoundException();
         }
 
-        // Check whether the map is available
+        //Check whether the map is available
         if (map->getStatus() != "Available")
         {
             throw MapUnavailableException();
@@ -44,7 +44,7 @@ void buyMap(Client& client, LinkedList& mapList)
             throw InsufficientBalanceException();
         }
 
-        // Complete the purchase
+        //Complete the purchase
         client.deductBalance(map->getPrice());
         map->setStatus("Unavailable");
 
@@ -301,7 +301,8 @@ int main()
     //Start of the program
     int choice = 0;
 
-    cout << "Map Management Simulator" << endl;
+    cout << " ===== Map Management Simulator =====" << endl;
+    cout << "" << endl;
     cout << "1. Sign in as Client" << endl;
     cout << "2. Sign in as Manager" << endl;
     cout << "3. Sign in as Admin" << endl;
@@ -321,6 +322,5 @@ int main()
     else {
         cout << "Invalid choice. Please try again." << endl;
     }
-
     return 0;
 }
