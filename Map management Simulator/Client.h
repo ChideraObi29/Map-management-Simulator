@@ -6,7 +6,9 @@ using namespace std;
 class Client : public Users
 {
 private:
-	double balance;
+    double balance;
+
 public:
-	Client(string name, int userID, double balance);
+    Client(string name, int userID, double balance);
+    void displayBalance();
 };
