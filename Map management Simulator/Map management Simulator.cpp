@@ -204,7 +204,8 @@ void managerMenu(Manager& manager, Tree& userTree, Maps& map1, Maps& map2)
 
         if (managerChoice == "1") {
             cout << "" << endl;
-            manager.searchUsers(userTree);
+            Users* selectedUser = &manager;
+            selectedUser->searchUsers(userTree);
             cout << "" << endl;
         }
         else if (managerChoice == "2") {
