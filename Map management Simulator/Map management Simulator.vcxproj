@@ -134,6 +134,7 @@
     <ClCompile Include="Manager.cpp" />
     <ClCompile Include="Map management Simulator.cpp" />
     <ClCompile Include="Maps.cpp" />
+    <ClCompile Include="Receipt.cpp" />
     <ClCompile Include="Tree.cpp" />
     <ClCompile Include="Users.cpp" />
   </ItemGroup>
@@ -145,6 +146,7 @@
     <ClInclude Include="LinkedList.h" />
     <ClInclude Include="Manager.h" />
     <ClInclude Include="Maps.h" />
+    <ClInclude Include="Receipt.h" />
     <ClInclude Include="Tree.h" />
     <ClInclude Include="Users.h" />
   </ItemGroup>

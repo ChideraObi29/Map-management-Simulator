@@ -7,6 +7,7 @@
 #include "LinkedList.h"
 #include <limits>
 #include "Exception.h"
+#include "Receipt.h"
 using namespace std;
 
 void viewBalance(Client& client)
@@ -51,6 +52,8 @@ void buyMap(Client& client, LinkedList& mapList)
         cout << "\nPurchase successful!" << endl;
         cout << "Map purchased: " << map->getMapName() << endl;
         cout << "Remaining balance: GBP " << client.getBalance() << endl;
+        Receipt receipt;
+        receipt.displayReceipt(client, *map);
     }
     catch (const Exception& e)
     {
