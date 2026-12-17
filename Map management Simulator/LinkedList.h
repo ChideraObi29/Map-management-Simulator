@@ -4,7 +4,7 @@
 class LinkedList
 {
 public:
-    Link* first;
+    Link* first; //Pointer
 
     LinkedList();
     bool IsEmpty();

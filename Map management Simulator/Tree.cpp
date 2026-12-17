@@ -3,14 +3,14 @@
 #include <iostream>
 using namespace std;
 
-Tree::Tree()
+Tree::Tree() //This constructor initialises the binary search tree as empty.
 {
     root = nullptr;
 }
 
 void Tree::insert(Users* user)
 {
-    insertNode(root, user);
+    insertNode(root, user); //Calls the insertNode function starting from the root.
 }
 
 void Tree::insertNode(Node*& current, Users* user)
@@ -66,25 +66,25 @@ Users* Tree::search(int userID)
         return result->user;
     }
 
-    return nullptr;
+    return nullptr; //if the requested user does not exist, return nullptr.
 }
 
-Tree::~Tree()
+Tree::~Tree() //Calls destroyTree to release all dynamically
 {
     destroyTree(root);
 }
 
-void Tree::destroyTree(Node* current)
+void Tree::destroyTree(Node* current) //deletes all nodes in the binary search tree.
 {
-    if (current == nullptr)
+    if (current == nullptr) //Stops when an empty subtree is reached.
     {
         return;
     }
 
     destroyTree(current->left);
-    destroyTree(current->right);
+    destroyTree(current->right);//Left and right subtrees are deleted before deleting the parent node.
 
-    delete current;
+    delete current;  //Releases the memory
 }
 
 void Tree::displayAllClientIDs()
@@ -103,7 +103,7 @@ void Tree::displayClientIDs(Node* current)
 
     if (dynamic_cast<Client*>(current->user) != nullptr)
     {
-        displayClientID(*current->user);
+        displayClientID(*current->user); //If client, display the ID of the user.
     }
 
     displayClientIDs(current->right);
